@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://c5bf3fwqiqyre"]
+
+[ext_resource type="Script" uid="uid://b2lg6j3lihndg" path="res://scripts/game/coin.gd" id="1_i64fm"]
+[ext_resource type="Texture2D" uid="uid://qv5c230xj48j" path="res://sprites/game/coin.png" id="1_rwqht"]
+[ext_resource type="AudioStream" uid="uid://yjp4j53gsnl5" path="res://sounds/coin.wav" id="3_11l1o"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 26.0
+
+[node name="coin" type="Node2D" unique_id=175964609]
+script = ExtResource("1_i64fm")
+
+[node name="Coin" type="Sprite2D" parent="." unique_id=945304382]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_rwqht")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=594381478]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=159858969]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="ding" type="AudioStreamPlayer" parent="." unique_id=1435125626]
+stream = ExtResource("3_11l1o")
+bus = &"soundEffects"
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

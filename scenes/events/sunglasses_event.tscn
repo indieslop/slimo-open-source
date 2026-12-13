@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c1qm86o26wmvb"]
+
+[ext_resource type="Script" uid="uid://clgwsnik53gct" path="res://scripts/events/sunglasses_event.gd" id="1_qy65o"]
+
+[node name="sunglassesEvent" type="Node2D" unique_id=1041120334]
+script = ExtResource("1_qy65o")

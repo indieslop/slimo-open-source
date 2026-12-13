@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bpbuyv5pdnjxu"]
+
+[ext_resource type="Script" uid="uid://btkxh5tgcjd3y" path="res://scripts/events/medusa_event.gd" id="1_d42hl"]
+[ext_resource type="Texture2D" uid="uid://csptcnkx1ws6h" path="res://sprites/events/other/medusa.png" id="2_4o4no"]
+[ext_resource type="Texture2D" uid="uid://cqekgv27hly17" path="res://sprites/events/other/medusaClosed.png" id="3_cuwg7"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nh342"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_cuwg7")
+}],
+"loop": 1,
+"name": &"closed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_4o4no")
+}],
+"loop": 1,
+"name": &"open",
+"speed": 5.0
+}]
+
+[node name="medusaEvent" type="Node2D" unique_id=54083081]
+script = ExtResource("1_d42hl")
+
+[node name="medusa" type="AnimatedSprite2D" parent="." unique_id=792969413]
+position = Vector2(576, -154)
+sprite_frames = SubResource("SpriteFrames_nh342")
+animation = &"closed"

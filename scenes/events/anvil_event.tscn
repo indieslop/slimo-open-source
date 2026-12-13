@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://s5mgvbmamcaa"]
+
+[ext_resource type="Script" uid="uid://botn0jw0tddib" path="res://scripts/events/anvil_event.gd" id="1_127h3"]
+[ext_resource type="Texture2D" uid="uid://dk0lgjsib1g8g" path="res://sprites/events/other/anvil.png" id="2_trh3s"]
+[ext_resource type="AudioStream" uid="uid://c1a1rbcccqa3y" path="res://sounds/events/anvilBang.mp3" id="3_csd4t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trh3s"]
+size = Vector2(105, 73)
+
+[node name="anvilEvent" type="Node2D" unique_id=199735451]
+script = ExtResource("1_127h3")
+
+[node name="anvil" type="Area2D" parent="." unique_id=1291214371]
+position = Vector2(0, -40)
+
+[node name="Anvil" type="Sprite2D" parent="anvil" unique_id=1701608219]
+position = Vector2(-21, 0)
+texture = ExtResource("2_trh3s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="anvil" unique_id=1427760785]
+position = Vector2(-3.5, 0.5)
+shape = SubResource("RectangleShape2D_trh3s")
+
+[node name="bang" type="AudioStreamPlayer" parent="." unique_id=188194720]
+stream = ExtResource("3_csd4t")
+volume_db = -8.0
+bus = &"soundEffects"
+
+[connection signal="body_entered" from="anvil" to="." method="_on_anvil_body_entered"]

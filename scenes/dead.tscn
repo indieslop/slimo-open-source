@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://vtn381dtgau0"]
+
+[ext_resource type="AudioStream" uid="uid://bu1gci67gvkuh" path="res://sounds/churchBell.mp3" id="1_pheag"]
+[ext_resource type="Script" uid="uid://c4hkd8unpu05m" path="res://scripts/dead.gd" id="1_tnkcu"]
+[ext_resource type="Texture2D" uid="uid://bywn802turo08" path="res://sprites/game/cemetarySmall.jpg" id="2_4orh1"]
+[ext_resource type="FontFile" uid="uid://ctvxlut5ch4bl" path="res://ArchivoBlack-Regular.ttf" id="4_2s5mr"]
+[ext_resource type="AudioStream" uid="uid://wlos8ru0shn0" path="res://sounds/select.wav" id="5_70h2h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2s5mr"]
+size = Vector2(163, 31)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_70h2h"]
+size = Vector2(75, 29)
+
+[node name="dead" type="Node2D" unique_id=92766917]
+script = ExtResource("1_tnkcu")
+
+[node name="CemetarySmall" type="Sprite2D" parent="." unique_id=451984373]
+position = Vector2(576.4044, 263.24997)
+scale = Vector2(2.882022, 2.8820221)
+texture = ExtResource("2_4orh1")
+
+[node name="select" type="AudioStreamPlayer" parent="." unique_id=1378679132]
+stream = ExtResource("5_70h2h")
+max_polyphony = 199
+bus = &"soundEffects"
+
+[node name="churchBell" type="AudioStreamPlayer" parent="." unique_id=1367371239]
+stream = ExtResource("1_pheag")
+volume_db = -15.0
+autoplay = true
+bus = &"soundEffects"
+
+[node name="UIstuff" type="Node2D" parent="." unique_id=1333907143]
+
+[node name="ColorRect" type="ColorRect" parent="UIstuff" unique_id=655896629]
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.627451)
+
+[node name="YOU DIED" type="Label" parent="UIstuff" unique_id=285936913]
+offset_top = 40.0
+offset_right = 1152.0
+offset_bottom = 111.0
+theme_override_fonts/font = ExtResource("4_2s5mr")
+theme_override_font_sizes/font_size = 64
+text = "YOU DIED"
+horizontal_alignment = 1
+
+[node name="method" type="Label" parent="UIstuff" unique_id=849178711]
+offset_top = 77.0
+offset_right = 1152.0
+offset_bottom = 180.0
+theme_override_fonts/font = ExtResource("4_2s5mr")
+theme_override_font_sizes/font_size = 16
+text = "this is how you died"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="stats" type="Label" parent="UIstuff" unique_id=1081924900]
+offset_top = 110.0
+offset_right = 1152.0
+offset_bottom = 213.0
+theme_override_fonts/font = ExtResource("4_2s5mr")
+theme_override_font_sizes/font_size = 16
+text = "coins collected: "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="try again" type="Label" parent="UIstuff" unique_id=677384355]
+offset_top = 276.0
+offset_right = 1152.0
+offset_bottom = 347.0
+theme_override_fonts/font = ExtResource("4_2s5mr")
+theme_override_font_sizes/font_size = 32
+text = "try again"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="playArea" type="Area2D" parent="UIstuff/try again" unique_id=932361195]
+position = Vector2(577, 38)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UIstuff/try again/playArea" unique_id=90234969]
+position = Vector2(-1.5, -2.5)
+shape = SubResource("RectangleShape2D_2s5mr")
+
+[node name="quit" type="Label" parent="UIstuff" unique_id=9709497]
+offset_top = 339.0
+offset_right = 1152.0
+offset_bottom = 410.0
+theme_override_fonts/font = ExtResource("4_2s5mr")
+theme_override_font_sizes/font_size = 32
+text = "quit"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="quitArea" type="Area2D" parent="UIstuff/quit" unique_id=179175109]
+position = Vector2(577, 38)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UIstuff/quit/quitArea" unique_id=1017338727]
+position = Vector2(-1.5, 0.5)
+shape = SubResource("RectangleShape2D_70h2h")
+
+[connection signal="mouse_entered" from="UIstuff/try again/playArea" to="." method="_on_play_area_mouse_entered"]
+[connection signal="mouse_exited" from="UIstuff/try again/playArea" to="." method="_on_play_area_mouse_exited"]
+[connection signal="mouse_entered" from="UIstuff/quit/quitArea" to="." method="_on_quit_area_mouse_entered"]
+[connection signal="mouse_exited" from="UIstuff/quit/quitArea" to="." method="_on_quit_area_mouse_exited"]

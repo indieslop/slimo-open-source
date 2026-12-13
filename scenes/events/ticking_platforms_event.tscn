@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cpefrvgpi6000"]
+
+[ext_resource type="Script" uid="uid://chcqru5xpq7db" path="res://scripts/events/ticking_platforms_event.gd" id="1_rb88q"]
+[ext_resource type="AudioStream" uid="uid://fu1bwfol7xs7" path="res://sounds/events/tick.mp3" id="2_up0bs"]
+
+[node name="tickingPlatformsEvent" type="Node2D" unique_id=1547246636]
+script = ExtResource("1_rb88q")
+
+[node name="Timer" type="Timer" parent="." unique_id=382602501]
+autostart = true
+
+[node name="tick" type="AudioStreamPlayer" parent="." unique_id=310603741]
+stream = ExtResource("2_up0bs")
+volume_db = -5.0
+bus = &"soundEffects"
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

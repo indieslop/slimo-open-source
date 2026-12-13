@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dyui4ju3lx7lp"]
+
+[ext_resource type="Script" uid="uid://cuhftvx5fi460" path="res://scripts/events/quick_time_event.gd" id="1_vitfm"]
+[ext_resource type="Texture2D" uid="uid://dngvwc4260v2j" path="res://sprites/events/other/quickTimeCircle.png" id="2_nxvwb"]
+[ext_resource type="Texture2D" uid="uid://bn0b4vws8mksb" path="res://sprites/events/other/click.png" id="3_pg6kv"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_nxvwb"]
+radius = 0.001
+height = 0.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5t42w"]
+radius = 37.0
+
+[node name="quickTimeEvent" type="Node2D" unique_id=379047052]
+script = ExtResource("1_vitfm")
+
+[node name="Timer" type="Timer" parent="." unique_id=552832460]
+wait_time = 1.5
+
+[node name="QuickTimeCircle" type="Sprite2D" parent="." unique_id=477577512]
+texture = ExtResource("2_nxvwb")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=236352537]
+visible = false
+mesh = SubResource("SphereMesh_nxvwb")
+
+[node name="Click" type="Sprite2D" parent="." unique_id=1926401874]
+position = Vector2(-2, 56)
+texture = ExtResource("3_pg6kv")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1627024391]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1419394171]
+shape = SubResource("CircleShape2D_5t42w")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]

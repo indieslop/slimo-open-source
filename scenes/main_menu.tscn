@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://cur4ma866rwb5"]
+
+[ext_resource type="Script" uid="uid://e4oitvjvkrog" path="res://scripts/main_menu.gd" id="1_l6cm7"]
+[ext_resource type="AudioStream" uid="uid://wlos8ru0shn0" path="res://sounds/select.wav" id="3_oa1go"]
+[ext_resource type="Texture2D" uid="uid://d2b8afum2dmwm" path="res://sprites/pexels-stars-1837306_1920.jpg" id="4_wu84c"]
+[ext_resource type="AudioStream" uid="uid://djfud5vixghcf" path="res://sounds/u_7hpxkdroz2-space-461600.mp3" id="5_8ln24"]
+[ext_resource type="FontFile" uid="uid://ctvxlut5ch4bl" path="res://ArchivoBlack-Regular.ttf" id="5_jk1qb"]
+[ext_resource type="Texture2D" uid="uid://dbx1ajcixcsun" path="res://sprites/game/player/idle2.png" id="6_rtw2f"]
+[ext_resource type="Texture2D" uid="uid://qv5c230xj48j" path="res://sprites/game/coin.png" id="7_oa1go"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2s5mr"]
+size = Vector2(82, 31)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_70h2h"]
+size = Vector2(75, 29)
+
+[node name="mainMenu" type="Node2D" unique_id=92766917]
+script = ExtResource("1_l6cm7")
+
+[node name="PexelsStars18373061920" type="Sprite2D" parent="." unique_id=110269736]
+position = Vector2(578, 346)
+scale = Vector2(0.6195206, 0.61952066)
+texture = ExtResource("4_wu84c")
+
+[node name="select" type="AudioStreamPlayer" parent="." unique_id=1378679132]
+stream = ExtResource("3_oa1go")
+max_polyphony = 199
+bus = &"soundEffects"
+
+[node name="UIstuff" type="Node2D" parent="." unique_id=1333907143]
+
+[node name="try again" type="Label" parent="UIstuff" unique_id=677384355]
+offset_left = -437.0
+offset_top = 346.0
+offset_right = 715.0
+offset_bottom = 417.0
+theme_override_fonts/font = ExtResource("5_jk1qb")
+theme_override_font_sizes/font_size = 32
+text = "play"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="playArea" type="Area2D" parent="UIstuff/try again" unique_id=932361195]
+position = Vector2(577, 38)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UIstuff/try again/playArea" unique_id=90234969]
+position = Vector2(-1, -2.5)
+shape = SubResource("RectangleShape2D_2s5mr")
+
+[node name="quit" type="Label" parent="UIstuff" unique_id=9709497]
+offset_left = -437.0
+offset_top = 409.0
+offset_right = 715.0
+offset_bottom = 480.0
+theme_override_fonts/font = ExtResource("5_jk1qb")
+theme_override_font_sizes/font_size = 32
+text = "quit"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="quitArea" type="Area2D" parent="UIstuff/quit" unique_id=179175109]
+position = Vector2(577, 38)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UIstuff/quit/quitArea" unique_id=1017338727]
+position = Vector2(-1.5, 0.5)
+shape = SubResource("RectangleShape2D_70h2h")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1912252368]
+stream = ExtResource("5_8ln24")
+volume_db = -20.0
+autoplay = true
+parameters/looping = true
+
+[node name="Idle2" type="Sprite2D" parent="." unique_id=1350971878]
+position = Vector2(632, 347)
+rotation = 0.19623755
+texture = ExtResource("6_rtw2f")
+
+[node name="Coin" type="Sprite2D" parent="." unique_id=939771030]
+position = Vector2(319, 207)
+rotation = -0.5110587
+texture = ExtResource("7_oa1go")
+
+[node name="Label" type="Label" parent="." unique_id=212038101]
+offset_left = -12.0
+offset_top = 5.0
+offset_right = 1140.0
+offset_bottom = 126.0
+theme_override_fonts/font = ExtResource("5_jk1qb")
+theme_override_font_sizes/font_size = 61
+text = "Slimo Squaredude's Debt"
+horizontal_alignment = 2
+
+[connection signal="mouse_entered" from="UIstuff/try again/playArea" to="." method="_on_play_area_mouse_entered"]
+[connection signal="mouse_exited" from="UIstuff/try again/playArea" to="." method="_on_play_area_mouse_exited"]
+[connection signal="mouse_entered" from="UIstuff/quit/quitArea" to="." method="_on_quit_area_mouse_entered"]
+[connection signal="mouse_exited" from="UIstuff/quit/quitArea" to="." method="_on_quit_area_mouse_exited"]

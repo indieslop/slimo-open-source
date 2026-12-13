@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://jpjq844gvwdq"]
+
+[ext_resource type="Script" uid="uid://d1gsowsnmp8ol" path="res://scripts/events/ice_event.gd" id="1_iw661"]
+[ext_resource type="AudioStream" uid="uid://bod81mv6lc4sv" path="res://sounds/events/freeze.mp3" id="2_ikpfb"]
+
+[node name="iceEvent" type="Node2D" unique_id=994172744]
+script = ExtResource("1_iw661")
+
+[node name="freeze" type="AudioStreamPlayer" parent="." unique_id=73869112]
+stream = ExtResource("2_ikpfb")
+volume_db = -15.0
+bus = &"soundEffects"

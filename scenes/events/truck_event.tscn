@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://dv7qhvlpxjwox"]
+
+[ext_resource type="Script" uid="uid://jsceuw3ibprj" path="res://scripts/events/truck_event.gd" id="1_2itxs"]
+[ext_resource type="Texture2D" uid="uid://dfi072lj1acyg" path="res://sprites/events/other/green.png" id="2_hib1o"]
+[ext_resource type="Texture2D" uid="uid://dfttdnoowc1is" path="res://sprites/events/other/yellow.png" id="3_hraw0"]
+[ext_resource type="Texture2D" uid="uid://cal8dgjsbwknr" path="res://sprites/events/other/red.png" id="4_cv72x"]
+[ext_resource type="Texture2D" uid="uid://chctgven08pjc" path="res://sprites/events/other/truck.png" id="5_hraw0"]
+[ext_resource type="AudioStream" uid="uid://ctbeves22r6gm" path="res://sounds/events/honk.mp3" id="6_cv72x"]
+[ext_resource type="AudioStream" uid="uid://c2mqhi0bvv6jj" path="res://sounds/events/screechCrash.mp3" id="7_pk31x"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pk31x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_hib1o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_hraw0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_cv72x")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 1.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hraw0"]
+size = Vector2(537, 144)
+
+[node name="truckEvent" type="Node2D" unique_id=980176620]
+script = ExtResource("1_2itxs")
+
+[node name="trafficLight" type="AnimatedSprite2D" parent="." unique_id=1427657053]
+position = Vector2(576, 686)
+sprite_frames = SubResource("SpriteFrames_pk31x")
+
+[node name="truck" type="Node2D" parent="." unique_id=484972824]
+position = Vector2(1446, 531)
+
+[node name="Truck" type="Sprite2D" parent="truck" unique_id=296465837]
+texture = ExtResource("5_hraw0")
+
+[node name="Area2D" type="Area2D" parent="truck" unique_id=1667394815]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="truck/Area2D" unique_id=2056914992]
+position = Vector2(3.5, 5)
+shape = SubResource("RectangleShape2D_hraw0")
+
+[node name="honk" type="AudioStreamPlayer" parent="." unique_id=1737596283]
+stream = ExtResource("6_cv72x")
+volume_db = -17.5
+pitch_scale = 0.85
+bus = &"soundEffects"
+
+[node name="screechCrash" type="AudioStreamPlayer" parent="." unique_id=280728939]
+stream = ExtResource("7_pk31x")
+volume_db = -22.0
+pitch_scale = 0.8
+bus = &"soundEffects"
+
+[connection signal="body_entered" from="truck/Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="finished" from="screechCrash" to="." method="_on_screech_crash_finished"]

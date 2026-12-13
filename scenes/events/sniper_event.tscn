@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://etmopy5qg3vk"]
+
+[ext_resource type="Script" uid="uid://c3xgedkhtpb4a" path="res://scripts/events/sniper_event.gd" id="1_1u2uv"]
+[ext_resource type="Texture2D" uid="uid://ded77ms3jq1mv" path="res://sprites/events/other/crosshair.png" id="2_2qh0m"]
+[ext_resource type="AudioStream" uid="uid://cr2hqfwnrw5pd" path="res://sounds/pistolShot.mp3" id="3_y0k66"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y0k66"]
+radius = 6.0
+
+[node name="sniperEvent" type="Node2D" unique_id=177717061]
+script = ExtResource("1_1u2uv")
+
+[node name="sniper" type="Node2D" parent="." unique_id=570674645]
+
+[node name="Crosshair" type="Sprite2D" parent="sniper" unique_id=2117970858]
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("2_2qh0m")
+
+[node name="Area2D" type="Area2D" parent="sniper" unique_id=27963265]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="sniper/Area2D" unique_id=534525406]
+shape = SubResource("CircleShape2D_y0k66")
+
+[node name="shoot" type="AudioStreamPlayer" parent="." unique_id=1704318754]
+stream = ExtResource("3_y0k66")
+volume_db = -20.0
+
+[connection signal="body_entered" from="sniper/Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="sniper/Area2D" to="." method="_on_area_2d_body_exited"]

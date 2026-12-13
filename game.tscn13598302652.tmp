@@ -1,0 +1,329 @@
+[gd_scene format=3 uid="uid://wh8w60tskmpp"]
+
+[ext_resource type="PackedScene" uid="uid://h85uysuqsnlk" path="res://scenes/player.tscn" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://dw5k8yd3b5egu" path="res://scripts/game/events.gd" id="1_fc0e3"]
+[ext_resource type="AudioStream" uid="uid://fj0gkkiw4an5" path="res://sounds/beep.wav" id="2_7sc4i"]
+[ext_resource type="Script" uid="uid://b4mfoofckr2t7" path="res://scripts/game/announcer.gd" id="2_ryrav"]
+[ext_resource type="Texture2D" uid="uid://7oiecqrhpvnm" path="res://sprites/events/icons/iceEvent.png" id="3_80cx4"]
+[ext_resource type="Script" uid="uid://4oqtqd6jbryt" path="res://scripts/game/UI.gd" id="3_fc0e3"]
+[ext_resource type="Script" uid="uid://bxnugfgo7awhe" path="res://scripts/game/coin_spawner.gd" id="3_feb5d"]
+[ext_resource type="FontFile" uid="uid://ctvxlut5ch4bl" path="res://ArchivoBlack-Regular.ttf" id="4_hve3p"]
+[ext_resource type="Script" uid="uid://b5tvuqqid76w0" path="res://scripts/game/teleporters.gd" id="5_7jktm"]
+[ext_resource type="Texture2D" uid="uid://b6stm8k65pffx" path="res://sprites/game/textboxes/textboxAnon.png" id="7_eow3j"]
+[ext_resource type="Texture2D" uid="uid://cjnwlfxs8udl0" path="res://sprites/game/textboxes/textBoxAnnouncer1.png" id="7_vef74"]
+[ext_resource type="Texture2D" uid="uid://bethyhycg0845" path="res://sprites/game/textboxes/textBoxAnnouncer2.png" id="8_hve3p"]
+[ext_resource type="Texture2D" uid="uid://dbxkjrhyyuh87" path="res://sprites/game/textboxes/me.png" id="11_mfdv2"]
+[ext_resource type="AudioStream" uid="uid://cr2hqfwnrw5pd" path="res://sounds/pistolShot.mp3" id="12_iotsf"]
+[ext_resource type="AudioStream" uid="uid://cslo1bih8xg1w" path="res://sounds/talking/80.wav" id="13_215e1"]
+[ext_resource type="AudioStream" uid="uid://dro3smlmcinuq" path="res://sounds/talking/160.wav" id="14_7sc4i"]
+[ext_resource type="AudioStream" uid="uid://bernlklotaf1l" path="res://sounds/music/Late Night Radio.mp3" id="17_e8heu"]
+[ext_resource type="Script" uid="uid://d0snbwvdjjxcq" path="res://scripts/game/coin_tracker.gd" id="18_rvswv"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_7sc4i"]
+size = Vector3(1152, 0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(1000, 40)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+size = Vector3(1000, 40, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_feb5d"]
+size = Vector2(450, 40)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fc0e3"]
+size = Vector3(450, 40, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fc0e3"]
+size = Vector2(170, 40)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7jktm"]
+size = Vector3(170, 40, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j5wjh"]
+size = Vector2(170, 40)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vef74"]
+size = Vector3(170, 40, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eow3j"]
+size = Vector2(220, 40)
+
+[sub_resource type="BoxMesh" id="BoxMesh_j5wjh"]
+size = Vector3(220, 40, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7jktm"]
+size = Vector2(40, 1000)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ryrav"]
+size = Vector3(40, 1000, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ryrav"]
+size = Vector2(40, 1000)
+
+[sub_resource type="BoxMesh" id="BoxMesh_eow3j"]
+size = Vector3(40, 1000, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hve3p"]
+size = Vector3(5000, 5000, 1)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_vef74")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_hve3p")
+}],
+"loop": 1,
+"name": &"announcer",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_eow3j")
+}],
+"loop": 1,
+"name": &"anon",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_mfdv2")
+}],
+"loop": 1,
+"name": &"indieslop",
+"speed": 5.0
+}]
+
+[node name="game" type="Node2D" unique_id=1568350407]
+
+[node name="events" type="Node2D" parent="." unique_id=891137657]
+script = ExtResource("1_fc0e3")
+
+[node name="eventTimer" type="Timer" parent="events" unique_id=264856904]
+wait_time = 4.0
+one_shot = true
+
+[node name="scale" type="Node2D" parent="events" unique_id=1761882935]
+visible = false
+position = Vector2(576, 66)
+
+[node name="numbers" type="Label" parent="events/scale" unique_id=465488042]
+offset_left = -91.0
+offset_top = -70.0
+offset_right = 95.0
+offset_bottom = 67.0
+theme_override_font_sizes/font_size = 100
+text = "3"
+horizontal_alignment = 1
+
+[node name="beep" type="AudioStreamPlayer" parent="events" unique_id=103586622]
+stream = ExtResource("2_7sc4i")
+volume_db = -15.0
+bus = &"soundEffects"
+
+[node name="blackBar" type="MeshInstance2D" parent="events" unique_id=99795252]
+modulate = Color(0, 0, 0, 0.3137255)
+position = Vector2(576.00006, 98)
+scale = Vector2(1.03125, 1)
+mesh = SubResource("BoxMesh_7sc4i")
+
+[node name="icon" type="Sprite2D" parent="events" unique_id=1545002997]
+position = Vector2(1259, 78)
+texture = ExtResource("3_80cx4")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="events/icon" unique_id=1574100380]
+offset_left = -142.0
+offset_top = -23.0
+offset_right = 142.0
+offset_bottom = 77.0
+theme_override_fonts/normal_font = ExtResource("4_hve3p")
+bbcode_enabled = true
+text = "test
+chilly"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="room" type="Node2D" parent="." unique_id=215365727]
+
+[node name="floor" type="StaticBody2D" parent="room" unique_id=2082180871]
+position = Vector2(576, 628)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="room/floor" unique_id=688121598]
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="room/floor" unique_id=1395348461]
+mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="bottomPlatform" type="StaticBody2D" parent="room" unique_id=1521607466]
+position = Vector2(325, 471)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="room/bottomPlatform" unique_id=528780173]
+shape = SubResource("RectangleShape2D_feb5d")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="room/bottomPlatform" unique_id=933691214]
+mesh = SubResource("BoxMesh_fc0e3")
+
+[node name="midPlatform1" type="StaticBody2D" parent="room" unique_id=896200319]
+position = Vector2(715, 314)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="room/midPlatform1" unique_id=1495916886]
+shape = SubResource("RectangleShape2D_fc0e3")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="room/midPlatform1" unique_id=1693232255]
+mesh = SubResource("BoxMesh_7jktm")
+
+[node name="midPlatform2" type="StaticBody2D" parent="room" unique_id=766413894]
+position = Vector2(940, 314)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="room/midPlatform2" unique_id=48956111]
+shape = SubResource("RectangleShape2D_j5wjh")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="room/midPlatform2" unique_id=784729645]
+mesh = SubResource("BoxMesh_vef74")
+
+[node name="topPlatform" type="StaticBody2D" parent="room" unique_id=358986361]
+position = Vector2(325, 192)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="room/topPlatform" unique_id=1740988211]
+shape = SubResource("RectangleShape2D_eow3j")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="room/topPlatform" unique_id=2146174652]
+mesh = SubResource("BoxMesh_j5wjh")
+
+[node name="Lwall" type="StaticBody2D" parent="room" unique_id=1645837544]
+position = Vector2(-20, 324)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="room/Lwall" unique_id=876195747]
+shape = SubResource("RectangleShape2D_7jktm")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="room/Lwall" unique_id=4558675]
+mesh = SubResource("BoxMesh_ryrav")
+
+[node name="Rwall" type="StaticBody2D" parent="room" unique_id=132271483]
+position = Vector2(1172, 324)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="room/Rwall" unique_id=1448785920]
+shape = SubResource("RectangleShape2D_ryrav")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="room/Rwall" unique_id=179917363]
+mesh = SubResource("BoxMesh_eow3j")
+
+[node name="coinSpawner" type="Node2D" parent="." unique_id=578927013]
+script = ExtResource("3_feb5d")
+
+[node name="UI" type="Node2D" parent="." unique_id=480312098]
+script = ExtResource("3_fc0e3")
+
+[node name="coins" type="Label" parent="UI" unique_id=1626395646]
+offset_left = 7.0
+offset_right = 555.0
+offset_bottom = 48.0
+theme_override_fonts/font = ExtResource("4_hve3p")
+text = "Coins: "
+
+[node name="totalCoins" type="Label" parent="UI" unique_id=1655372480]
+offset_left = 7.0
+offset_top = 18.0
+offset_right = 510.0
+offset_bottom = 79.0
+theme_override_fonts/font = ExtResource("4_hve3p")
+text = "Total Coins:"
+
+[node name="teleporters" type="Node2D" parent="." unique_id=873502822]
+script = ExtResource("5_7jktm")
+
+[node name="player" parent="." unique_id=608804611 instance=ExtResource("1_80nbo")]
+position = Vector2(588, 198)
+
+[node name="announcer" type="Node2D" parent="." unique_id=1940179888]
+process_mode = 3
+z_index = 1
+script = ExtResource("2_ryrav")
+
+[node name="black" type="MeshInstance2D" parent="announcer" unique_id=1165544215]
+visible = false
+modulate = Color(0, 0, 0, 0.47058824)
+mesh = SubResource("BoxMesh_hve3p")
+
+[node name="textBox" type="AnimatedSprite2D" parent="announcer" unique_id=935255753]
+visible = false
+position = Vector2(576, 324)
+scale = Vector2(0.6, 0.6)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"indieslop"
+
+[node name="dialogue" type="RichTextLabel" parent="announcer" unique_id=770535964]
+visible = false
+offset_left = 284.0
+offset_top = 32.0
+offset_right = 940.0
+offset_bottom = 153.0
+theme_override_fonts/normal_font = ExtResource("4_hve3p")
+bbcode_enabled = true
+text = "TESTING"
+scroll_active = false
+vertical_alignment = 1
+
+[node name="dialogue" type="Label" parent="announcer/dialogue" unique_id=1699287733]
+layout_mode = 0
+offset_top = 54.0
+offset_right = 654.0
+offset_bottom = 175.0
+theme_override_colors/font_color = Color(0.50928617, 0.50928617, 0.50928617, 1)
+theme_override_fonts/font = ExtResource("4_hve3p")
+theme_override_font_sizes/font_size = 12
+text = "(left click to progress, right click to skip all dialogue)"
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="dumbassVisibleCharactersThing" type="Timer" parent="announcer" unique_id=1919717768]
+process_mode = 3
+wait_time = 0.05
+
+[node name="gunShot" type="AudioStreamPlayer" parent="announcer" unique_id=948701164]
+stream = ExtResource("12_iotsf")
+volume_db = -5.0
+bus = &"soundEffects"
+
+[node name="announcerTalking" type="AudioStreamPlayer" parent="announcer" unique_id=618234348]
+stream = ExtResource("13_215e1")
+volume_db = -10.0
+bus = &"soundEffects"
+
+[node name="motivatorTalking" type="AudioStreamPlayer" parent="announcer" unique_id=1152526618]
+stream = ExtResource("14_7sc4i")
+volume_db = -10.0
+bus = &"soundEffects"
+
+[node name="bgMusic" type="AudioStreamPlayer" parent="." unique_id=1112624558]
+process_mode = 3
+stream = ExtResource("17_e8heu")
+volume_db = -25.0
+autoplay = true
+bus = &"music"
+parameters/looping = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1357221026]
+position = Vector2(576, 324)
+ignore_rotation = false
+
+[node name="coinTracker" type="Node2D" parent="." unique_id=2130401836]
+script = ExtResource("18_rvswv")
+
+[node name="Timer" type="Timer" parent="coinTracker" unique_id=120180004]
+wait_time = 4.0
+
+[node name="Label" type="Label" parent="coinTracker" unique_id=1885031859]
+offset_left = 7.0
+offset_top = 58.0
+offset_right = 47.0
+offset_bottom = 81.0
+theme_override_fonts/font = ExtResource("4_hve3p")
+text = "C"
+
+[connection signal="timeout" from="events/eventTimer" to="events" method="_on_timer_timeout"]
+[connection signal="timeout" from="announcer/dumbassVisibleCharactersThing" to="announcer" method="_on_dumbass_visible_characters_thing_timeout"]
+[connection signal="timeout" from="coinTracker/Timer" to="coinTracker" method="_on_timer_timeout"]

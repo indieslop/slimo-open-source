@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cklwdhfxln6qi"]
+
+[ext_resource type="Script" uid="uid://cfp2ah7ghcdfr" path="res://scripts/events/intense_event.gd" id="1_6g5if"]
+
+[node name="intenseEvent" type="Node2D" unique_id=248563656]
+script = ExtResource("1_6g5if")

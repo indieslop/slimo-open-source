@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://c5apdqf130k6j"]
+
+[ext_resource type="Script" uid="uid://w2m625aiklaq" path="res://scripts/events/crusher_event.gd" id="1_eu7gi"]
+[ext_resource type="Texture2D" uid="uid://cfhvg1sgvdgfe" path="res://sprites/events/other/crusher.png" id="2_tb1px"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eu7gi"]
+size = Vector2(12, 150)
+
+[node name="crusherEvent" type="Node2D" unique_id=491323764]
+script = ExtResource("1_eu7gi")
+
+[node name="crusher" type="Area2D" parent="." unique_id=1719210537]
+
+[node name="Crusher" type="Sprite2D" parent="crusher" unique_id=1764343294]
+position = Vector2(574, 0)
+texture = ExtResource("2_tb1px")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="crusher" unique_id=219921732]
+position = Vector2(-4, 0)
+shape = SubResource("RectangleShape2D_eu7gi")
+
+[connection signal="body_entered" from="crusher" to="." method="_on_crusher_body_entered"]
+[connection signal="body_exited" from="crusher" to="." method="_on_crusher_body_exited"]

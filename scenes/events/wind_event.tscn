@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://3a1ria4dcnhh"]
+
+[ext_resource type="Script" uid="uid://cfmksu1v2c23f" path="res://scripts/events/wind_event.gd" id="1_hjy4p"]
+[ext_resource type="Texture2D" uid="uid://ctsci8nn068tr" path="res://sprites/events/other/wind.png" id="2_xqd4h"]
+[ext_resource type="AudioStream" uid="uid://bq4pmssom4tri" path="res://sounds/events/windLooping.mp3" id="3_yybbe"]
+
+[node name="windEvent" type="Node2D" unique_id=2109589258]
+script = ExtResource("1_hjy4p")
+
+[node name="wind1" type="Sprite2D" parent="." unique_id=342060048]
+position = Vector2(-576, 324)
+texture = ExtResource("2_xqd4h")
+
+[node name="wind2" type="Sprite2D" parent="wind1" unique_id=262748982]
+position = Vector2(1152, 0)
+texture = ExtResource("2_xqd4h")
+
+[node name="wind3" type="Sprite2D" parent="wind1" unique_id=348508307]
+position = Vector2(2304, 0)
+texture = ExtResource("2_xqd4h")
+
+[node name="loop" type="AudioStreamPlayer" parent="." unique_id=1799290610]
+stream = ExtResource("3_yybbe")
+volume_db = -20.0
+autoplay = true
+bus = &"soundEffects"
+parameters/looping = true

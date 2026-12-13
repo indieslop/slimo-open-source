@@ -1,0 +1,163 @@
+[gd_scene format=3 uid="uid://cdc47qb0t6wn7"]
+
+[ext_resource type="Script" uid="uid://btomtfyy1rrn2" path="res://scripts/game/menu.gd" id="1_yqeox"]
+[ext_resource type="FontFile" uid="uid://ctvxlut5ch4bl" path="res://ArchivoBlack-Regular.ttf" id="2_vjb58"]
+[ext_resource type="AudioStream" uid="uid://wlos8ru0shn0" path="res://sounds/select.wav" id="3_con2f"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(130, 25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vjb58"]
+size = Vector2(144, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_con2f"]
+size = Vector2(70, 32)
+
+[node name="menu" type="Node" unique_id=794004509]
+process_mode = 3
+script = ExtResource("1_yqeox")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=546662275]
+visible = false
+z_index = 2
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.47058824)
+metadata/_edit_use_anchors_ = true
+
+[node name="--PAUSE MENU--" type="Label" parent="ColorRect" unique_id=590826373]
+layout_mode = 0
+offset_top = 64.0
+offset_right = 1152.0
+offset_bottom = 100.0
+theme_override_fonts/font = ExtResource("2_vjb58")
+theme_override_font_sizes/font_size = 32
+text = "-- PAUSE MENU --"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="resume" type="Label" parent="ColorRect" unique_id=1442822190]
+layout_mode = 0
+offset_top = 200.0
+offset_right = 1152.0
+offset_bottom = 236.0
+theme_override_fonts/font = ExtResource("2_vjb58")
+theme_override_font_sizes/font_size = 32
+text = "resume"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="resumeArea" type="Area2D" parent="ColorRect/resume" unique_id=1952100964]
+position = Vector2(577, 20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ColorRect/resume/resumeArea" unique_id=1637275515]
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="settings" type="Label" parent="ColorRect" unique_id=225989220]
+layout_mode = 0
+offset_top = 250.0
+offset_right = 1152.0
+offset_bottom = 286.0
+theme_override_fonts/font = ExtResource("2_vjb58")
+theme_override_font_sizes/font_size = 32
+text = "settings"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="settingsArea" type="Area2D" parent="ColorRect/settings" unique_id=2110906956]
+position = Vector2(576, 21)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ColorRect/settings/settingsArea" unique_id=2053654534]
+shape = SubResource("RectangleShape2D_vjb58")
+
+[node name="quit" type="Label" parent="ColorRect" unique_id=207680605]
+layout_mode = 0
+offset_top = 300.0
+offset_right = 1152.0
+offset_bottom = 336.0
+theme_override_fonts/font = ExtResource("2_vjb58")
+theme_override_font_sizes/font_size = 32
+text = "quit"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="quitArea" type="Area2D" parent="ColorRect/quit" unique_id=2132103963]
+position = Vector2(576, 21)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ColorRect/quit/quitArea" unique_id=693294018]
+shape = SubResource("RectangleShape2D_con2f")
+
+[node name="noSettings" type="Label" parent="ColorRect" unique_id=394903596]
+layout_mode = 0
+offset_left = 663.405
+offset_top = 250.0
+offset_right = 1138.4053
+offset_bottom = 289.0
+theme_override_colors/font_color = Color(0.9999998, 0.17427072, 0.12627175, 1)
+theme_override_fonts/font = ExtResource("2_vjb58")
+theme_override_font_sizes/font_size = 22
+text = "lol i didnt even have time to add this 🤑"
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="SOUND SETTINGS" type="Label" parent="ColorRect" unique_id=608155505]
+layout_mode = 0
+offset_left = 983.0
+offset_top = 7.0
+offset_right = 1143.0
+offset_bottom = 30.0
+theme_override_fonts/font = ExtResource("2_vjb58")
+text = "SOUND SETTINGS"
+
+[node name="sound effects" type="Label" parent="ColorRect" unique_id=1296031642]
+layout_mode = 0
+offset_left = 983.0
+offset_top = 49.0
+offset_right = 1143.0
+offset_bottom = 72.0
+theme_override_fonts/font = ExtResource("2_vjb58")
+theme_override_font_sizes/font_size = 12
+text = "sound effects"
+
+[node name="effectsSlider" type="HSlider" parent="ColorRect" unique_id=2106618479]
+layout_mode = 0
+offset_left = 980.0
+offset_top = 39.0
+offset_right = 1143.0
+offset_bottom = 103.0
+max_value = 1.0
+step = 0.05
+value = 0.5
+
+[node name="music" type="Label" parent="ColorRect" unique_id=646600179]
+layout_mode = 0
+offset_left = 983.0
+offset_top = 81.0
+offset_right = 1143.0
+offset_bottom = 104.0
+theme_override_fonts/font = ExtResource("2_vjb58")
+theme_override_font_sizes/font_size = 12
+text = "music"
+
+[node name="musicSlider" type="HSlider" parent="ColorRect" unique_id=1578985694]
+layout_mode = 0
+offset_left = 980.0
+offset_top = 71.0
+offset_right = 1143.0
+offset_bottom = 135.0
+max_value = 1.0
+step = 0.05
+value = 0.5
+
+[node name="select" type="AudioStreamPlayer" parent="." unique_id=1006746542]
+stream = ExtResource("3_con2f")
+max_polyphony = 199
+bus = &"soundEffects"
+
+[connection signal="mouse_entered" from="ColorRect/resume/resumeArea" to="." method="_on_resume_area_mouse_entered"]
+[connection signal="mouse_exited" from="ColorRect/resume/resumeArea" to="." method="_on_resume_area_mouse_exited"]
+[connection signal="mouse_entered" from="ColorRect/settings/settingsArea" to="." method="_on_settings_area_mouse_entered"]
+[connection signal="mouse_exited" from="ColorRect/settings/settingsArea" to="." method="_on_settings_area_mouse_exited"]
+[connection signal="mouse_entered" from="ColorRect/quit/quitArea" to="." method="_on_quit_area_mouse_entered"]
+[connection signal="mouse_exited" from="ColorRect/quit/quitArea" to="." method="_on_quit_area_mouse_exited"]

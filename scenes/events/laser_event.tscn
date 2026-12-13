@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://i8vg7pwvh2su"]
+
+[ext_resource type="Script" uid="uid://cjlyk6kf5atvy" path="res://scripts/events/laser_event.gd" id="1_u3hw3"]
+[ext_resource type="AudioStream" uid="uid://pmylghsp47qv" path="res://sounds/events/laser2.mp3" id="2_22fcp"]
+
+[sub_resource type="Gradient" id="Gradient_22fcp"]
+colors = PackedColorArray(1, 0.57254905, 0.50980395, 1, 1, 0.57254905, 0.50980395, 0)
+metadata/_snap_count = 2
+
+[node name="laserEvent" type="Node2D" unique_id=2074026241]
+script = ExtResource("1_u3hw3")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1368227890]
+gradient = SubResource("Gradient_22fcp")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1748802928]
+target_position = Vector2(0, 0)
+collision_mask = 2
+
+[node name="laser" type="AudioStreamPlayer" parent="." unique_id=1582163239]
+stream = ExtResource("2_22fcp")
+volume_db = -4.0
+bus = &"soundEffects"
